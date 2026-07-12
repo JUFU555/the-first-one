@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="THE FIRST ONE" />
+  <meta name="theme-color" content="#0b0f1a" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-180.png" />
+  <title>THE FIRST ONE</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%; height: 100%;
+      overflow: hidden;
+      position: fixed;
+      background: #0b0f1a;
+      touch-action: none;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior: none;
+    }
+    #screen {
+      position: absolute;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    /* ---- touch controls (DOM overlay; visuals drawn small, hit targets big) ---- */
+    #controls { position: fixed; inset: 0; pointer-events: none; z-index: 10; display: none; }
+    body.touch #controls { display: block; }
+    .ctl {
+      position: absolute;
+      pointer-events: auto;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.35);
+      font-family: monospace; font-weight: bold;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.05);
+    }
+    .ctl.pressed { background: rgba(255,255,255,0.22); color: rgba(255,255,255,0.8); }
+    /* d-pad zone: one wide slab, left/right halves; slide between them */
+    #dpad {
+      left: calc(env(safe-area-inset-left, 0px) + 12px);
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 18px);
+      width: 176px; height: 76px;
+      border-radius: 38px;
+      pointer-events: auto;
+      position: absolute;
+      border: 2px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.05);
+      display: flex;
+    }
+    #dpad .half {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.35); font-family: monospace; font-size: 24px; font-weight: bold;
+    }
+    #dpad .half.pressed { color: rgba(255,255,255,0.9); }
+    #btnA { right: calc(env(safe-area-inset-right, 0px) + 16px); bottom: calc(env(safe-area-inset-bottom, 0px) + 52px); width: 68px; height: 68px; font-size: 20px; }
+    #btnB { right: calc(env(safe-area-inset-right, 0px) + 94px); bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); width: 68px; height: 68px; font-size: 20px; }
+    #btnR { right: calc(env(safe-area-inset-right, 0px) + 16px); top: calc(env(safe-area-inset-top, 0px) + 14px); width: 56px; height: 56px; font-size: 14px; }
+    #rotate {
+      position: fixed; inset: 0; z-index: 99;
+      background: #0b0f1a; color: #e8e8d0;
+      display: none; align-items: center; justify-content: center;
+      font-family: monospace; font-size: 18px; text-align: center;
+      letter-spacing: 2px;
+    }
+    body.touch.portrait #rotate { display: flex; }
+    body.touch.portrait #controls { display: none; }
+  </style>
+  <script type="module" crossorigin src="./assets/index-zuC1s-4I.js"></script>
+</head>
+<body>
+  <canvas id="screen"></canvas>
+  <div id="controls">
+    <div id="dpad">
+      <div class="half" id="dpadL">&#9664;</div>
+      <div class="half" id="dpadR">&#9654;</div>
+    </div>
+    <div class="ctl" id="btnA">A</div>
+    <div class="ctl" id="btnB">B</div>
+    <div class="ctl" id="btnR">R</div>
+  </div>
+  <div id="rotate">ROTATE YOUR PHONE<br/>&#8635;</div>
+</body>
+</html>
