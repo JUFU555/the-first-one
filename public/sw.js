@@ -3,7 +3,7 @@
  * an update (clients get a "new version" toast from main.ts). */
 const VERSION = "v1";
 const CACHE = `first-one-${VERSION}`;
-const PRECACHE = ["/", "/index.html", "/manifest.webmanifest"];
+const PRECACHE = ["./", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
